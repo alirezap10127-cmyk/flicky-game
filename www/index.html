@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+  />
+  <title>Flicky Arcade</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- نوار امتیاز آرکید بالا -->
+    <div id="hud" class="hidden">
+      <div class="hud-item"><span class="tag red">1UP</span> <span id="hud-score">0</span></div>
+      <div class="hud-item"><span class="tag yellow">TOP</span> <span id="hud-top">10000</span></div>
+      <div class="hud-item"><span class="tag blue">RD.</span> <span id="hud-round">1</span></div>
+      <div class="hud-item">جوجه: <span id="hud-chicks">0</span></div>
+      <div class="hud-item">جان: <span id="hud-lives">3</span></div>
+    </div>
+
+    <!-- کنترل‌های لمسی موبایل -->
+    <div id="mobile-controls" class="hidden">
+      <div class="pad-left">
+        <button id="btn-left" class="ctrl-btn" type="button">◀</button>
+        <button id="btn-right" class="ctrl-btn" type="button">▶</button>
+      </div>
+      <div class="pad-right">
+        <button id="btn-throw" class="ctrl-btn throw-btn" type="button">پرتاب</button>
+        <button id="btn-jump" class="ctrl-btn jump-btn" type="button">پرش</button>
+      </div>
+    </div>
+
+    <!-- صفحه شروع -->
+    <div id="start-screen" class="overlay">
+      <div class="card">
+        <h1 class="logo">FLICKY</h1>
+        <p class="subtitle">جوجه‌ها را جمع کن و قبل از گربه‌ها به درِ خروجی برسان!</p>
+        <ul class="guide">
+          <li><strong>کامپیوتر:</strong> کلیدهای جهت‌نما یا A/D برای حرکت، W یا Space برای پرش، X برای پرتاب گلدان</li>
+          <li><strong>موبایل:</strong> دکمه‌های چپ و راست برای حرکت، پرش و پرتاب در سمت راست</li>
+          <li><strong>امتیاز بیشتر:</strong> هرچه جوجه‌های بیشتری را هم‌زمان به درِ زرد برسانی، امتیاز کمبو چندبرابر می‌شود!</li>
+        </ul>
+        <button id="btn-start" class="primary-btn" type="button">شروع بازی</button>
+      </div>
+    </div>
+
+    <!-- صفحه پایان بازی -->
+    <div id="gameover-screen" class="overlay hidden">
+      <div class="card">
+        <h1 class="logo red-text">GAME OVER</h1>
+        <p class="stats">امتیاز شما: <strong id="final-score">0</strong></p>
+        <p class="stats">بهترین رکورد: <strong id="final-top">0</strong></p>
+        <p class="stats">مرحله (RD): <strong id="final-round">1</strong></p>
+        <button id="btn-restart" class="primary-btn" type="button">شروع مجدد</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
