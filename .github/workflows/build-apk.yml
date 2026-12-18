@@ -50,6 +50,23 @@ jobs:
             npx cap sync android
           fi
 
+      - name: Force Landscape Orientation in AndroidManifest
+        run: |
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          if [ -f "$MANIFEST" ]; then
+            python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p = Path("android/app/src/main/AndroidManifest.xml")
+          txt = p.read_text(encoding="utf-8")
+          if "android:screenOrientation=" in txt:
+              txt = re.sub(r'android:screenOrientation="[^"]+"', 'android:screenOrientation="sensorLandscape"', txt)
+          else:
+              txt = re.sub(r'(<activity\b[^>]*?android:name="[^"]*MainActivity"[^>]*?)>', r'\1 android:screenOrientation="sensorLandscape">', txt, count=1)
+          p.write_text(txt, encoding="utf-8")
+          PY
+          fi
+
       - name: Build Debug APK
         run: |
           cd android
